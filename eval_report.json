@@ -1,0 +1,904 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "drift_detected": true,
+    "drift_detected_at_first_drift_batch": true,
+    "mix_shift_not_quarantined": true,
+    "no_false_quarantines_on_controls": true,
+    "no_quarantine_before_drift": true,
+    "only_degraded_slice_quarantined_in_drift": true,
+    "overall_only_gate_missed": true
+  },
+  "config": {
+    "degraded_slice": "billing",
+    "drift_start_batch": 4,
+    "items_per_slice_per_batch": 120,
+    "kappa_floor": 0.6,
+    "min_labels": 30,
+    "n_batches": 6,
+    "seed": 20261223
+  },
+  "headline": {
+    "controls": {
+      "false_quarantine_count": 0,
+      "false_quarantine_rate": 0.0,
+      "slice_batch_opportunities": 48
+    },
+    "drift_scenario": {
+      "batches_to_detection": 1,
+      "degraded_slice": "billing",
+      "degraded_slice_kappa_at_detection": 0.1614,
+      "detection_batch": 4,
+      "detection_delay_batches": 0,
+      "drift_start_batch": 4,
+      "overall_kappa_at_detection": 0.7058,
+      "overall_only_gate_missed_drift": true
+    },
+    "label_mix_shift": {
+      "mean_overall_kappa_post_shift": 0.8628,
+      "mean_overall_kappa_pre_shift": 0.8703,
+      "note": "Kappa moves when the label mix shifts even with per-class accuracy unchanged; here the shift is moderate, kappa stays well above the floor, and the CI/floor gate correctly does not quarantine.",
+      "quarantined_any_batch": false
+    }
+  },
+  "scenarios": {
+    "drift_single_slice": [
+      {
+        "batch": 1,
+        "overall": {
+          "kappa": 0.8656,
+          "kappa_ci_high": 0.8969,
+          "kappa_ci_low": 0.8248,
+          "n": 480,
+          "raw_agreement": 0.9104,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8622,
+            "kappa_ci_high": 0.9245,
+            "kappa_ci_low": 0.7753,
+            "n": 120,
+            "raw_agreement": 0.9083,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.8488,
+            "kappa_ci_high": 0.925,
+            "kappa_ci_low": 0.7629,
+            "n": 120,
+            "raw_agreement": 0.9,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8364,
+            "kappa_ci_high": 0.912,
+            "kappa_ci_low": 0.769,
+            "n": 120,
+            "raw_agreement": 0.8917,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.9117,
+            "kappa_ci_high": 0.9623,
+            "kappa_ci_low": 0.8356,
+            "n": 120,
+            "raw_agreement": 0.9417,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 2,
+        "overall": {
+          "kappa": 0.8999,
+          "kappa_ci_high": 0.9341,
+          "kappa_ci_low": 0.8621,
+          "n": 480,
+          "raw_agreement": 0.9333,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8863,
+            "kappa_ci_high": 0.9614,
+            "kappa_ci_low": 0.8197,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.9119,
+            "kappa_ci_high": 0.9748,
+            "kappa_ci_low": 0.8446,
+            "n": 120,
+            "raw_agreement": 0.9417,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.9229,
+            "kappa_ci_high": 0.9742,
+            "kappa_ci_low": 0.8645,
+            "n": 120,
+            "raw_agreement": 0.95,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8738,
+            "kappa_ci_high": 0.9242,
+            "kappa_ci_low": 0.7871,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 3,
+        "overall": {
+          "kappa": 0.8625,
+          "kappa_ci_high": 0.8966,
+          "kappa_ci_low": 0.8157,
+          "n": 480,
+          "raw_agreement": 0.9083,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8749,
+            "kappa_ci_high": 0.9371,
+            "kappa_ci_low": 0.7875,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.8745,
+            "kappa_ci_high": 0.9373,
+            "kappa_ci_low": 0.8104,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8622,
+            "kappa_ci_high": 0.9375,
+            "kappa_ci_low": 0.7735,
+            "n": 120,
+            "raw_agreement": 0.9083,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8366,
+            "kappa_ci_high": 0.9123,
+            "kappa_ci_low": 0.7456,
+            "n": 120,
+            "raw_agreement": 0.8917,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 4,
+        "overall": {
+          "kappa": 0.7058,
+          "kappa_ci_high": 0.7531,
+          "kappa_ci_low": 0.6555,
+          "n": 480,
+          "raw_agreement": 0.8042,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [
+          "billing"
+        ],
+        "slices": {
+          "account": {
+            "kappa": 0.9123,
+            "kappa_ci_high": 0.9747,
+            "kappa_ci_low": 0.8586,
+            "n": 120,
+            "raw_agreement": 0.9417,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.1614,
+            "kappa_ci_high": 0.2894,
+            "kappa_ci_low": 0.0258,
+            "n": 120,
+            "raw_agreement": 0.4417,
+            "status": "QUARANTINED"
+          },
+          "shipping": {
+            "kappa": 0.8872,
+            "kappa_ci_high": 0.9498,
+            "kappa_ci_low": 0.8228,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8615,
+            "kappa_ci_high": 0.9243,
+            "kappa_ci_low": 0.7862,
+            "n": 120,
+            "raw_agreement": 0.9083,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 5,
+        "overall": {
+          "kappa": 0.7342,
+          "kappa_ci_high": 0.7859,
+          "kappa_ci_low": 0.6868,
+          "n": 480,
+          "raw_agreement": 0.8229,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [
+          "billing"
+        ],
+        "slices": {
+          "account": {
+            "kappa": 0.875,
+            "kappa_ci_high": 0.9491,
+            "kappa_ci_low": 0.7978,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.2752,
+            "kappa_ci_high": 0.4143,
+            "kappa_ci_low": 0.1473,
+            "n": 120,
+            "raw_agreement": 0.5167,
+            "status": "QUARANTINED"
+          },
+          "shipping": {
+            "kappa": 0.9117,
+            "kappa_ci_high": 0.9624,
+            "kappa_ci_low": 0.8364,
+            "n": 120,
+            "raw_agreement": 0.9417,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8745,
+            "kappa_ci_high": 0.9499,
+            "kappa_ci_low": 0.7954,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 6,
+        "overall": {
+          "kappa": 0.6748,
+          "kappa_ci_high": 0.7307,
+          "kappa_ci_low": 0.6127,
+          "n": 480,
+          "raw_agreement": 0.7833,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [
+          "billing"
+        ],
+        "slices": {
+          "account": {
+            "kappa": 0.8875,
+            "kappa_ci_high": 0.9488,
+            "kappa_ci_low": 0.8119,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.0861,
+            "kappa_ci_high": 0.2269,
+            "kappa_ci_low": -0.0365,
+            "n": 120,
+            "raw_agreement": 0.3917,
+            "status": "QUARANTINED"
+          },
+          "shipping": {
+            "kappa": 0.8368,
+            "kappa_ci_high": 0.9108,
+            "kappa_ci_low": 0.7461,
+            "n": 120,
+            "raw_agreement": 0.8917,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8876,
+            "kappa_ci_high": 0.9499,
+            "kappa_ci_low": 0.812,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          }
+        }
+      }
+    ],
+    "label_mix_shift_control": [
+      {
+        "batch": 1,
+        "overall": {
+          "kappa": 0.8865,
+          "kappa_ci_high": 0.9233,
+          "kappa_ci_low": 0.8513,
+          "n": 480,
+          "raw_agreement": 0.925,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8856,
+            "kappa_ci_high": 0.9496,
+            "kappa_ci_low": 0.8188,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.9115,
+            "kappa_ci_high": 0.9734,
+            "kappa_ci_low": 0.8448,
+            "n": 120,
+            "raw_agreement": 0.9417,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8738,
+            "kappa_ci_high": 0.9373,
+            "kappa_ci_low": 0.7828,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8717,
+            "kappa_ci_high": 0.9374,
+            "kappa_ci_low": 0.7964,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 2,
+        "overall": {
+          "kappa": 0.8684,
+          "kappa_ci_high": 0.9062,
+          "kappa_ci_low": 0.8336,
+          "n": 480,
+          "raw_agreement": 0.9125,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8742,
+            "kappa_ci_high": 0.9498,
+            "kappa_ci_low": 0.8083,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.8246,
+            "kappa_ci_high": 0.8998,
+            "kappa_ci_low": 0.7467,
+            "n": 120,
+            "raw_agreement": 0.8833,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.887,
+            "kappa_ci_high": 0.95,
+            "kappa_ci_low": 0.8117,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8869,
+            "kappa_ci_high": 0.9498,
+            "kappa_ci_low": 0.8215,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 3,
+        "overall": {
+          "kappa": 0.8561,
+          "kappa_ci_high": 0.8935,
+          "kappa_ci_low": 0.8157,
+          "n": 480,
+          "raw_agreement": 0.9042,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8373,
+            "kappa_ci_high": 0.9,
+            "kappa_ci_low": 0.7501,
+            "n": 120,
+            "raw_agreement": 0.8917,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.9119,
+            "kappa_ci_high": 0.9747,
+            "kappa_ci_low": 0.8371,
+            "n": 120,
+            "raw_agreement": 0.9417,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8494,
+            "kappa_ci_high": 0.9122,
+            "kappa_ci_low": 0.7718,
+            "n": 120,
+            "raw_agreement": 0.9,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8248,
+            "kappa_ci_high": 0.9,
+            "kappa_ci_low": 0.7347,
+            "n": 120,
+            "raw_agreement": 0.8833,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 4,
+        "overall": {
+          "kappa": 0.8762,
+          "kappa_ci_high": 0.9118,
+          "kappa_ci_low": 0.8353,
+          "n": 480,
+          "raw_agreement": 0.9292,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8292,
+            "kappa_ci_high": 0.9157,
+            "kappa_ci_low": 0.7328,
+            "n": 120,
+            "raw_agreement": 0.9,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.8878,
+            "kappa_ci_high": 0.9595,
+            "kappa_ci_low": 0.8057,
+            "n": 120,
+            "raw_agreement": 0.9333,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8592,
+            "kappa_ci_high": 0.9311,
+            "kappa_ci_low": 0.7701,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.9329,
+            "kappa_ci_high": 0.985,
+            "kappa_ci_low": 0.8683,
+            "n": 120,
+            "raw_agreement": 0.9667,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 5,
+        "overall": {
+          "kappa": 0.8384,
+          "kappa_ci_high": 0.8696,
+          "kappa_ci_low": 0.7926,
+          "n": 480,
+          "raw_agreement": 0.9062,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.7973,
+            "kappa_ci_high": 0.878,
+            "kappa_ci_low": 0.682,
+            "n": 120,
+            "raw_agreement": 0.8833,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.8615,
+            "kappa_ci_high": 0.9339,
+            "kappa_ci_low": 0.7552,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8727,
+            "kappa_ci_high": 0.9452,
+            "kappa_ci_low": 0.7876,
+            "n": 120,
+            "raw_agreement": 0.9333,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8182,
+            "kappa_ci_high": 0.8888,
+            "kappa_ci_low": 0.733,
+            "n": 120,
+            "raw_agreement": 0.8917,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 6,
+        "overall": {
+          "kappa": 0.8739,
+          "kappa_ci_high": 0.912,
+          "kappa_ci_low": 0.8292,
+          "n": 480,
+          "raw_agreement": 0.9292,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.9139,
+            "kappa_ci_high": 0.9708,
+            "kappa_ci_low": 0.8464,
+            "n": 120,
+            "raw_agreement": 0.95,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.8465,
+            "kappa_ci_high": 0.9281,
+            "kappa_ci_low": 0.7626,
+            "n": 120,
+            "raw_agreement": 0.9083,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8424,
+            "kappa_ci_high": 0.9153,
+            "kappa_ci_low": 0.734,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8896,
+            "kappa_ci_high": 0.9689,
+            "kappa_ci_low": 0.8068,
+            "n": 120,
+            "raw_agreement": 0.9417,
+            "status": "OK"
+          }
+        }
+      }
+    ],
+    "no_drift_control": [
+      {
+        "batch": 1,
+        "overall": {
+          "kappa": 0.8707,
+          "kappa_ci_high": 0.9086,
+          "kappa_ci_low": 0.8337,
+          "n": 480,
+          "raw_agreement": 0.9146,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8369,
+            "kappa_ci_high": 0.9101,
+            "kappa_ci_low": 0.749,
+            "n": 120,
+            "raw_agreement": 0.8917,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.8851,
+            "kappa_ci_high": 0.9486,
+            "kappa_ci_low": 0.8112,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8866,
+            "kappa_ci_high": 0.9497,
+            "kappa_ci_low": 0.8206,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8719,
+            "kappa_ci_high": 0.9365,
+            "kappa_ci_low": 0.7835,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 2,
+        "overall": {
+          "kappa": 0.8997,
+          "kappa_ci_high": 0.9374,
+          "kappa_ci_low": 0.8676,
+          "n": 480,
+          "raw_agreement": 0.9333,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8989,
+            "kappa_ci_high": 0.95,
+            "kappa_ci_low": 0.8239,
+            "n": 120,
+            "raw_agreement": 0.9333,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.8999,
+            "kappa_ci_high": 0.9499,
+            "kappa_ci_low": 0.8329,
+            "n": 120,
+            "raw_agreement": 0.9333,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.9122,
+            "kappa_ci_high": 0.9623,
+            "kappa_ci_low": 0.8466,
+            "n": 120,
+            "raw_agreement": 0.9417,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8856,
+            "kappa_ci_high": 0.9483,
+            "kappa_ci_low": 0.7878,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 3,
+        "overall": {
+          "kappa": 0.8558,
+          "kappa_ci_high": 0.8967,
+          "kappa_ci_low": 0.8129,
+          "n": 480,
+          "raw_agreement": 0.9042,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8999,
+            "kappa_ci_high": 0.9622,
+            "kappa_ci_low": 0.8313,
+            "n": 120,
+            "raw_agreement": 0.9333,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.8251,
+            "kappa_ci_high": 0.8985,
+            "kappa_ci_low": 0.737,
+            "n": 120,
+            "raw_agreement": 0.8833,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8604,
+            "kappa_ci_high": 0.9346,
+            "kappa_ci_low": 0.7832,
+            "n": 120,
+            "raw_agreement": 0.9083,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8365,
+            "kappa_ci_high": 0.9207,
+            "kappa_ci_low": 0.7472,
+            "n": 120,
+            "raw_agreement": 0.8917,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 4,
+        "overall": {
+          "kappa": 0.8812,
+          "kappa_ci_high": 0.9124,
+          "kappa_ci_low": 0.8404,
+          "n": 480,
+          "raw_agreement": 0.9208,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8993,
+            "kappa_ci_high": 0.9499,
+            "kappa_ci_low": 0.8356,
+            "n": 120,
+            "raw_agreement": 0.9333,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.8615,
+            "kappa_ci_high": 0.936,
+            "kappa_ci_low": 0.7941,
+            "n": 120,
+            "raw_agreement": 0.9083,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8734,
+            "kappa_ci_high": 0.9363,
+            "kappa_ci_low": 0.786,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8875,
+            "kappa_ci_high": 0.9498,
+            "kappa_ci_low": 0.822,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 5,
+        "overall": {
+          "kappa": 0.8874,
+          "kappa_ci_high": 0.9156,
+          "kappa_ci_low": 0.846,
+          "n": 480,
+          "raw_agreement": 0.925,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.8875,
+            "kappa_ci_high": 0.95,
+            "kappa_ci_low": 0.8104,
+            "n": 120,
+            "raw_agreement": 0.925,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.925,
+            "kappa_ci_high": 0.9748,
+            "kappa_ci_low": 0.8611,
+            "n": 120,
+            "raw_agreement": 0.95,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.8991,
+            "kappa_ci_high": 0.9616,
+            "kappa_ci_low": 0.8235,
+            "n": 120,
+            "raw_agreement": 0.9333,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8375,
+            "kappa_ci_high": 0.9106,
+            "kappa_ci_low": 0.7465,
+            "n": 120,
+            "raw_agreement": 0.8917,
+            "status": "OK"
+          }
+        }
+      },
+      {
+        "batch": 6,
+        "overall": {
+          "kappa": 0.8968,
+          "kappa_ci_high": 0.9304,
+          "kappa_ci_low": 0.865,
+          "n": 480,
+          "raw_agreement": 0.9313,
+          "status": "OK"
+        },
+        "overall_quarantined": false,
+        "quarantined_slices": [],
+        "slices": {
+          "account": {
+            "kappa": 0.9374,
+            "kappa_ci_high": 0.9874,
+            "kappa_ci_low": 0.8725,
+            "n": 120,
+            "raw_agreement": 0.9583,
+            "status": "OK"
+          },
+          "billing": {
+            "kappa": 0.875,
+            "kappa_ci_high": 0.9498,
+            "kappa_ci_low": 0.7875,
+            "n": 120,
+            "raw_agreement": 0.9167,
+            "status": "OK"
+          },
+          "shipping": {
+            "kappa": 0.9375,
+            "kappa_ci_high": 0.975,
+            "kappa_ci_low": 0.8857,
+            "n": 120,
+            "raw_agreement": 0.9583,
+            "status": "OK"
+          },
+          "technical": {
+            "kappa": 0.8352,
+            "kappa_ci_high": 0.9117,
+            "kappa_ci_low": 0.7501,
+            "n": 120,
+            "raw_agreement": 0.8917,
+            "status": "OK"
+          }
+        }
+      }
+    ]
+  }
+}
